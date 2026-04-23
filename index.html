@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Pano ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+}
+
+/* Intro */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #000, #111);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  cursor: pointer;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px pink; }
+  to { text-shadow: 0 0 40px red; }
+}
+
+/* Main */
+#main {
+  display: none;
+  padding-top: 80px;
+}
+
+h1 {
+  font-size: 45px;
+  color: #ff4d6d;
+  animation: fadeIn 2s ease-in;
+}
+
+p {
+  font-size: 20px;
+  width: 80%;
+  margin: auto;
+  animation: fadeIn 4s ease-in;
+}
+
+/* Fade */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity:1;}
+  100% { transform: translateY(-10vh); opacity:0;}
+}
+
+img {
+  width: 220px;
+  border-radius: 20px;
+  margin: 20px;
+  animation: fadeIn 3s ease-in;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="intro" onclick="start()">
+Tap to Open 💖
+</div>
+
+<div id="main">
+<h1>Happy Birthday Pano ❤️</h1>
+
+<img src="https://i.imgur.com/yourphoto.jpg">
+
+<p>
+Pano... 💖<br><br>
+Distance is just a number, but you are my whole world 🌍❤️<br><br>
+Tujhyashivay sagla adhura vatta...  
+Tu majhya life madhe aahes mhanun sagla special aahe 💞<br><br>
+Aaj mi tujhya sobat naslo tari  
+majh heart hamesha tujhya sobat aahe ❤️<br><br>
+Happy Birthday My Love 🎂💖  
+I Love You Forever 💕
+</p>
+
+</div>
+
+<audio id="song" loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/Perfect.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function start() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("main").style.display = "block";
+  document.getElementById("song").play();
+}
+
+// Hearts animation
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
